@@ -1,0 +1,107 @@
+{% set Title = "Fishing Calculator" %}
+{% set UseSEO = true %}
+{% set Description = "Calculate Paper 26.1.2 fishing loot odds and average time per catch." %}
+{% set UseTracker = true %}
+{% extends "SinglePageTools/IntegratedLayout.html" %}
+
+{% block content %}
+<main>
+    <div class="row gx-3 gy-3 mb-3">
+        <div class="col-12">
+            <div class="card h-100 text-white bg-dark border-white">
+                <h3 class="card-header border-white">Fishing Calculator</h3>
+                <div class="card-body">
+                    <p class="card-text mb-1">Set up your rod and fishing spot to see the chance of each catch and the average time until a bite.</p>
+                    <p class="card-text text-info mb-0">Paper 26.1.2 · Java Edition</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row gx-3 gy-3 mb-3">
+        <div class="col-12 col-lg-4">
+            <section class="card h-100 text-white bg-dark border-white" aria-labelledby="fishing-inputs-heading">
+                <h3 class="card-header border-white" id="fishing-inputs-heading">Your Setup</h3>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label text-info" for="fishing-luck-sea">Luck of the Sea: <code><output id="fishing-luck-sea-value" for="fishing-luck-sea">0</output></code></label>
+                        <input class="form-range" type="range" id="fishing-luck-sea" min="0" max="7" value="0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-info" for="fishing-lure">Lure: <code><output id="fishing-lure-value" for="fishing-lure">0</output></code></label>
+                        <input class="form-range" type="range" id="fishing-lure" min="0" max="7" value="0">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-info" for="fishing-potion">Luck Potion Effect: <code><output id="fishing-potion-value" for="fishing-potion">0</output></code></label>
+                        <input class="form-range" type="range" id="fishing-potion" min="0" max="5" value="0">
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="fishing-rain">
+                        <label class="form-check-label text-info" for="fishing-rain">Raining on the Bobber</label>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="fishing-open-water" checked>
+                        <label class="form-check-label text-info" for="fishing-open-water">Open Water</label>
+                    </div>
+                </div>
+                <div class="card-footer border-white text-white-50">Time assumes default Paper timers, sky access, steady rain conditions, and immediate reel-in at the bite.</div>
+            </section>
+        </div>
+        <div class="col-12 col-lg-8">
+            <section class="card h-100 text-white bg-dark border-white" aria-labelledby="fishing-results-heading">
+                <h3 class="card-header border-white" id="fishing-results-heading">Expected Results</h3>
+                <div class="card-body">
+                    <div class="row gx-3 gy-3 mb-3">
+                        <div class="col-12 col-sm-6">
+                            <div class="border border-secondary rounded p-3 h-100">
+                                <div class="text-info">Average Time to a Bite</div>
+                                <div class="display-6 text-white" id="fishing-time">—</div>
+                                <div class="text-white-50" id="fishing-time-detail">From settled bobber to bite</div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                            <div class="border border-secondary rounded p-3 h-100">
+                                <div class="text-info">Expected Catches per Hour</div>
+                                <div class="display-6 text-white" id="fishing-rate">—</div>
+                                <div class="text-white-50">At continuous, immediate recasting</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-white-50 mb-3">Luck of the Sea and the Luck effect combine before the fish, junk, or treasure roll.</p>
+                    <div id="fishing-paper-note" class="alert alert-info" hidden></div>
+                    <div id="fishing-categories" aria-live="polite"></div>
+                    <p class="text-white-50 mb-0" id="fishing-weights"></p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row gx-3 gy-3 mb-3" id="fishing-loot-tables" aria-label="Loot table by item"></div>
+
+    <div class="row gx-3 gy-3 mb-3">
+        <div class="col-12">
+            <section class="card text-white bg-dark border-white" aria-labelledby="fishing-notes-heading">
+                <h3 class="card-header border-white" id="fishing-notes-heading">Fishing Notes</h3>
+                <div class="card-body">
+                    <p class="card-text">Item percentages are per successful catch and include the category roll. The table assumes a biome outside the jungle family.</p>
+                    <p class="card-text mb-0" id="fishing-jungle-note"></p>
+                </div>
+            </section>
+        </div>
+        <div class="col-12">
+            <section class="card text-white bg-dark border-white" aria-labelledby="fishing-method-heading">
+                <h3 class="card-header border-white" id="fishing-method-heading">How This Is Calculated</h3>
+                <div class="card-body">
+                    <p class="card-text">Category weights are <code>max(0, base weight + quality × total luck)</code>: junk 10/−2, treasure 5/+2, and fish 85/−1. Open water is required for treasure. Items are chosen by weight within their category.</p>
+                    <p class="card-text">For timing, Paper rolls a 5–30 second wait and subtracts 5 seconds per Lure level. It rerolls waits that reach zero or less through Lure 5; at Lure 6 or higher, Paper sets the wait countdown to one tick. The fish then approaches for 1–4 seconds. Rain on an exposed bobber has a 25% chance each tick to advance either countdown by an extra tick. The average includes these timers and any rerolls; it excludes casting, reaction, and server lag.</p>
+                    <p class="card-text mb-0">Based on the Java 26.1.2 <a href="https://mcasset.cloud/26.1.2/data/minecraft/loot_table/gameplay/fishing.json" target="_blank" rel="noopener noreferrer">category table</a>, <a href="https://mcasset.cloud/26.1.2/data/minecraft/loot_table/gameplay/fishing/fish.json" target="_blank" rel="noopener noreferrer">fish</a>, <a href="https://mcasset.cloud/26.1.2/data/minecraft/loot_table/gameplay/fishing/junk.json" target="_blank" rel="noopener noreferrer">junk</a>, and <a href="https://mcasset.cloud/26.1.2/data/minecraft/loot_table/gameplay/fishing/treasure.json" target="_blank" rel="noopener noreferrer">treasure</a> tables, plus the <a href="https://github.com/PaperMC/Paper/blob/ver/26.1.2/paper-server/patches/sources/net/minecraft/world/entity/projectile/FishingHook.java.patch" target="_blank" rel="noopener noreferrer">Paper fishing hook patch</a>. Datapacks, Paper configuration, or server plugins can change the results.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='javascript/fishing-calculator.js') }}" defer></script>
+{% endblock %}

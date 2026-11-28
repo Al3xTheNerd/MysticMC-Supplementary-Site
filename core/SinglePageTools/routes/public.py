@@ -69,6 +69,10 @@ def BlockSpeed():
         
     return render_template("SinglePageTools/public/blockbreakspeed.html", itemList = sortedItems, fullList = fullList, blocksToCalculate = c.blocksForBreakSpeedCalculator)
 
+@bp.route('/fishing')
+def FishingCalculator():
+    return render_template("SinglePageTools/public/fishing.html")
+
 @bp.route('/itemtracker', methods=('GET', 'POST'))
 def ItemTrackerRoute():
     if request.method == 'POST':
