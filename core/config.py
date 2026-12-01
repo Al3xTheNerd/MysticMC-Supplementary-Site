@@ -89,10 +89,15 @@ for category, tagList in tags.items():
             validTags.append(tag)
 # How to sort the various Miscellaneous Groups
 validMiscGroupTypes: List[str] = [
-    "Voucher",
-    "Event",
-    "Furniture",
-    "Crate Based Vouchers"
+    "Booster Packs",
+    "Plushie Vouchers",
+    "Wing Vouchers",
+    "Misc. Vouchers",
+    "Cosmetics",
+    "Server Event Vouchers",
+    "Shop Furniture",
+    "General Furniture",
+    "Item Based Vouchers"
 ]
 # What types of sets should be allowed to exist
 validSetTypes: List[str] = [
