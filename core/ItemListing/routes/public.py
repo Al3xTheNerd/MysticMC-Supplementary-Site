@@ -84,7 +84,7 @@ def SingleCrate(crateTag):
 
 @bp.route('/crates')
 def AllCrates():
-    crates: List[Crate] = Crate.query.all()
+    crates: List[Crate] = Crate.query.order_by(Crate.CrateOrder).all()
     crateList = {
         "Seasonal" : [],
         "Side" : [],

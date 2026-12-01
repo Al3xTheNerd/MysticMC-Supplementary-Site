@@ -7,6 +7,7 @@ class Crate(db.Model):
     ReleaseDate = db.Column(db.String())
     URLTag = db.Column(db.String())
     CrateType = db.Column(db.String())
+    CrateOrder = db.Column(db.Integer())
 
 
     def toDict(self):
