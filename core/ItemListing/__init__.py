@@ -26,6 +26,7 @@ RegisteredPermissions = [
     ("edit_crate_existing", "Edit an already existing Crate"),
     ("create_crate", "Create a new Crate"),
     ("delete_crate", "Delete a Crate"),
+    ("view_reorder_crates", "Reorder the Crates."),
     None,
     ("view_add_item", "View and use the <code>Add Items</code> Page"),
     None,

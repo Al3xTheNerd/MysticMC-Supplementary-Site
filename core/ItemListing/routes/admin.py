@@ -18,6 +18,33 @@ from core.MiscellaneousItemList.models import MiscellaneousGroup
 from core.extensions import db
 
 
+@bp.route('/admin/crateOrder', methods=['GET', 'POST']) # type: ignore
+@has_permission("view_reorder_crates")
+def CrateOrder():
+    crateList: List[Crate] = Crate.query.order_by(Crate.CrateOrder).all()
+    if not crateList:
+        flash('No crates in database.', "dark")
+        return redirect(url_for("ItemListing.ManageCrates"))
+    
+    if request.method == 'POST':
+        forms = request.form.to_dict()
+        ItemOrders = json.loads(forms["ItemOrder"], object_hook=intParser)
+        changes = 0
+        for crate in crateList:
+            oldItemOrder = crate.CrateOrder
+            newItemOrder = ItemOrders[crate.id]
+            if oldItemOrder == newItemOrder:
+                pass
+            else:
+                changes += 1
+                crate.CrateOrder = ItemOrders[crate.id]
+        db.session.commit()
+        uploadLog(current_user, "Misc Item", f"{changes} items reordered.", None)
+        crateList: List[Crate] = Crate.query.order_by(Crate.CrateOrder).all()
+        flash(str(changes), "dark")
+
+    return render_template('MiscellaneousItemList/admin/itemOrder.html', currentItems = crateList, name="Group")
+
 @bp.route('/admin/additem', methods=['POST', 'GET'])
 @bp.route('/admin/additem/<queueID>', methods=['POST', 'GET'])
 @has_permission("view_add_item")
