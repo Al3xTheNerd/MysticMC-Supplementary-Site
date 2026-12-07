@@ -4,6 +4,8 @@ from string import digits, ascii_lowercase
 import importlib
 import pkgutil
 from core.permissions import RegisteredPermissions
+from sqlalchemy import or_
+from typing import List
 
 def register_modules(app, package):
     for module_info in pkgutil.iter_modules(
@@ -32,7 +34,21 @@ def register_modules(app, package):
                 RegisteredPermissions[bp.name] = module_permissions
 
 
+def getAlternateNumbers(input: str) -> List[str]:
+    return [input, convert_int_to_roman(input), convert_roman_in_string(input)]
 
+def getTermFilters(term: str, itemType):
+    from core.ItemListing.models import Item
+    from core.MiscellaneousItemList.models import MiscellaneousItem
+    terms = term.split("&")
+    conditions = []
+    for user_term in terms:
+        user_term = user_term.strip()
+    
+        filters = or_(*[itemType.ItemHuman.contains(term) for term in getAlternateNumbers(user_term)])
+        filters += or_(*[itemType.Notes.contains(term) for term in getAlternateNumbers(user_term)])
+        conditions.append(filters)
+    return conditions
 
 
 def roman_to_int(numeral: str):

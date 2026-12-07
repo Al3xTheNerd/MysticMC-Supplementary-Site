@@ -7,8 +7,8 @@ from typing import List
 from core.ItemListing import bp
 from core.ItemListing.models import Item, Crate
 from core.ItemListing.models import Set as ItemSets
-from core.ItemListing.utils import getTermFilters, TagCols, SingleTagQuery, noDupes, currentCrateData
-
+from core.ItemListing.utils import TagCols, SingleTagQuery, noDupes, currentCrateData
+from core.utils import getTermFilters
 from core.MiscellaneousItemList.models import MiscellaneousGroup
 from core.config import server_rarity_list
 
