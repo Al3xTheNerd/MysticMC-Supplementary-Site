@@ -57,419 +57,432 @@
         </div>
     </div>
     {% endif %}
-    <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3">
+    <div class="col-xs-12 col-sm-12 col-md-6">
         <div class="give-preview-text-outer">
             <div class="give-preview-text w-100">
                 <div class="give-preview-text-inner">
                     <form method="post" action="">
-                        {% if current_user.has_permission("edit_item_notes") %}
-                        <div class="form-floating mb-3">
-                            <textarea class="form-control" name='Notes' placeholder="Item Notes" id="NotesGroup"
-                                style="height: 100px">{{item.Notes}}</textarea>
-                            <label for="NotesGroup">Notes</label>
-                        </div>
-                        {% else %}
-                        <div class="form-floating mb-3">
-                            <textarea class="form-control" placeholder="Item Notes" id="NotesGroup"
-                                style="height: 100px" disabled>{{item.Notes}}</textarea>
-                            <label for="NotesGroup">Notes</label>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_tags") %}
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="PrimaryTagGroup">Primary Tag</label>
-                            <select name='PrimaryTag' class="form-select" id="PrimaryTagGroup">
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                <option value="{{ tag }}" {% if item.TagPrimary==tag %} selected{% endif %}>{{ tag
-                                    }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="SecondaryTagGroup">Secondary Tag</label>
-                            <select name='SecondaryTag' class="form-select" id="SecondaryTagGroup">
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                <option value="{{ tag }}" {% if item.TagSecondary==tag %} selected{% endif %}>{{ tag
-                                    }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="TertiaryTagGroup">Tertiary Tag</label>
-                            <select name='TertiaryTag' class="form-select" id="TertiaryTagGroup">
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                <option value="{{ tag }}" {% if item.TagTertiary==tag %} selected{% endif %}>{{ tag
-                                    }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="QuaternaryTagGroup">Quaternary Tag</label>
-                            <select name='QuaternaryTag' class="form-select" id="QuaternaryTagGroup">
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                <option value="{{ tag }}" {% if item.TagQuaternary==tag %} selected{% endif %}>{{ tag
-                                    }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="QuinaryTagGroup">Quinary Tag</label>
-                            <select name='QuinaryTag' class="form-select" id="QuinaryTagGroup">
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                <option value="{{ tag }}" {% if item.TagQuinary==tag %} selected{% endif %}>{{ tag
-                                    }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="SenaryTagGroup">Senary Tag</label>
-                            <select name='SenaryTag' class="form-select" id="SenaryTagGroup">
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                <option value="{{ tag }}" {% if item.TagSenary==tag %} selected{% endif %}>{{ tag
-                                    }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="SeptenaryTagGroup">Septenary Tag</label>
-                            <select name='SeptenaryTag' class="form-select" id="SeptenaryTagGroup">
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                <option value="{{ tag }}" {% if item.TagSeptenary==tag %} selected{% endif %}>{{ tag
-                                    }}</option>
-                                {% endfor %}
-                            </select>
-                        </div>
-                        {% else %}
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="PrimaryTagGroup">Primary Tag</label>
-                            <select class="form-select" id="PrimaryTagGroup" disabled>
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                {% if item.TagPrimary==tag %}
-                                <option value="{{ tag }}">{{ tag }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="SecondaryTagGroup">Secondary Tag</label>
-                            <select class="form-select" id="SecondaryTagGroup" disabled>
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                {% if item.TagSecondary==tag %}
-                                <option value="{{ tag }}">{{ tag }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="TertiaryTagGroup">Tertiary Tag</label>
-                            <select class="form-select" id="TertiaryTagGroup" disabled>
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                {% if item.TagTertiary==tag %}
-                                <option value="{{ tag }}">{{ tag }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="QuaternaryTagGroup">Quaternary Tag</label>
-                            <select class="form-select" id="QuaternaryTagGroup" disabled>
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                {% if item.TagQuaternary==tag %}
-                                <option value="{{ tag }}">{{ tag }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="QuinaryTagGroup">Quinary Tag</label>
-                            <select class="form-select" id="QuinaryTagGroup" disabled>
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                {% if item.TagQuinary==tag %}
-                                <option value="{{ tag }}">{{ tag }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="SenaryTagGroup">Senary Tag</label>
-                            <select class="form-select" id="SenaryTagGroup" disabled>
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                {% if item.TagSenary==tag %}
-                                <option value="{{ tag }}">{{ tag }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="SeptenaryTagGroup">Septenary Tag</label>
-                            <select class="form-select" id="SeptenaryTagGroup" disabled>
-                                <option value="">None</option>
-                                {% for tag in validTags %}
-                                {% if item.TagSeptenary==tag %}
-                                <option value="{{ tag }}">{{ tag }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_crate") %}
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="CrateSelectEdit">Crate</label>
-                            <select name='Crate' class="form-select" id="CrateSelectEdit">
-                                {% if currentCrates is none %}
-                                <option value="">Create a new Crate First!</option>
+                        <div class="row">
+                            <div class="col-md-6">
+                                {% if current_user.has_permission("edit_item_notes") %}
+                                <div class="form-floating mb-3">
+                                    <textarea class="form-control" name='Notes' placeholder="Item Notes" id="NotesGroup"
+                                        style="height: 100px">{{item.Notes}}</textarea>
+                                    <label for="NotesGroup">Notes</label>
+                                </div>
                                 {% else %}
-                                {% for id, details in currentCrates.items() %}
-                                <option value="{{ id }}" {% if item.CrateID==id|string %} selected{%endif%}>{{
-                                    details["CrateName"] }}</option>
-                                {% endfor %}
+                                <div class="form-floating mb-3">
+                                    <textarea class="form-control" placeholder="Item Notes" id="NotesGroup"
+                                        style="height: 100px" disabled>{{item.Notes}}</textarea>
+                                    <label for="NotesGroup">Notes</label>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        {% else %}
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="CrateSelectEdit">Crate</label>
-                            <select class="form-select" id="CrateSelectEdit" disabled>
-                                {% if currentCrates is none %}
-                                <option value="">Create a new Crate First!</option>
+                                {% if current_user.has_permission("edit_item_tags") %}
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="PrimaryTagGroup">Primary Tag</label>
+                                    <select name='PrimaryTag' class="form-select" id="PrimaryTagGroup">
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        <option value="{{ tag }}" {% if item.TagPrimary==tag %} selected{% endif %}>{{
+                                            tag
+                                            }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="SecondaryTagGroup">Secondary Tag</label>
+                                    <select name='SecondaryTag' class="form-select" id="SecondaryTagGroup">
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        <option value="{{ tag }}" {% if item.TagSecondary==tag %} selected{% endif %}>{{
+                                            tag
+                                            }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="TertiaryTagGroup">Tertiary Tag</label>
+                                    <select name='TertiaryTag' class="form-select" id="TertiaryTagGroup">
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        <option value="{{ tag }}" {% if item.TagTertiary==tag %} selected{% endif %}>{{
+                                            tag
+                                            }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="QuaternaryTagGroup">Quaternary Tag</label>
+                                    <select name='QuaternaryTag' class="form-select" id="QuaternaryTagGroup">
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        <option value="{{ tag }}" {% if item.TagQuaternary==tag %} selected{% endif %}>
+                                            {{ tag
+                                            }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="QuinaryTagGroup">Quinary Tag</label>
+                                    <select name='QuinaryTag' class="form-select" id="QuinaryTagGroup">
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        <option value="{{ tag }}" {% if item.TagQuinary==tag %} selected{% endif %}>{{
+                                            tag
+                                            }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="SenaryTagGroup">Senary Tag</label>
+                                    <select name='SenaryTag' class="form-select" id="SenaryTagGroup">
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        <option value="{{ tag }}" {% if item.TagSenary==tag %} selected{% endif %}>{{
+                                            tag
+                                            }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="SeptenaryTagGroup">Septenary Tag</label>
+                                    <select name='SeptenaryTag' class="form-select" id="SeptenaryTagGroup">
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        <option value="{{ tag }}" {% if item.TagSeptenary==tag %} selected{% endif %}>{{
+                                            tag
+                                            }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
                                 {% else %}
-                                {% for id, details in currentCrates.items() %}
-                                {% if item.CrateID==id|string %}
-                                <option value="{{ id }}">{{ details["CrateName"] }}</option>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="PrimaryTagGroup">Primary Tag</label>
+                                    <select class="form-select" id="PrimaryTagGroup" disabled>
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        {% if item.TagPrimary==tag %}
+                                        <option value="{{ tag }}">{{ tag }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="SecondaryTagGroup">Secondary Tag</label>
+                                    <select class="form-select" id="SecondaryTagGroup" disabled>
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        {% if item.TagSecondary==tag %}
+                                        <option value="{{ tag }}">{{ tag }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="TertiaryTagGroup">Tertiary Tag</label>
+                                    <select class="form-select" id="TertiaryTagGroup" disabled>
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        {% if item.TagTertiary==tag %}
+                                        <option value="{{ tag }}">{{ tag }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="QuaternaryTagGroup">Quaternary Tag</label>
+                                    <select class="form-select" id="QuaternaryTagGroup" disabled>
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        {% if item.TagQuaternary==tag %}
+                                        <option value="{{ tag }}">{{ tag }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="QuinaryTagGroup">Quinary Tag</label>
+                                    <select class="form-select" id="QuinaryTagGroup" disabled>
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        {% if item.TagQuinary==tag %}
+                                        <option value="{{ tag }}">{{ tag }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="SenaryTagGroup">Senary Tag</label>
+                                    <select class="form-select" id="SenaryTagGroup" disabled>
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        {% if item.TagSenary==tag %}
+                                        <option value="{{ tag }}">{{ tag }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="SeptenaryTagGroup">Septenary Tag</label>
+                                    <select class="form-select" id="SeptenaryTagGroup" disabled>
+                                        <option value="">None</option>
+                                        {% for tag in validTags %}
+                                        {% if item.TagSeptenary==tag %}
+                                        <option value="{{ tag }}">{{ tag }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                    </select>
+                                </div>
                                 {% endif %}
-                                {% endfor %}
-                                {% endif %}
-                            </select>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_grouped_items") %}
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select name='ConnectedItems' class="form-select" id="GroupSelectEdit">
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
+                                {% if current_user.has_permission("edit_item_crate") %}
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="CrateSelectEdit">Crate</label>
+                                    <select name='Crate' class="form-select" id="CrateSelectEdit">
+                                        {% if currentCrates is none %}
+                                        <option value="">Create a new Crate First!</option>
+                                        {% else %}
+                                        {% for id, details in currentCrates.items() %}
+                                        <option value="{{ id }}" {% if item.CrateID==id|string %} selected{%endif%}>{{
+                                            details["CrateName"] }}</option>
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
                                 {% else %}
-                                {% for group in currentMiscGroups %}
-                                <option value="{{ group.id }}" {% if item.ConnectedItems==group.id|string %}
-                                    selected{%endif%}>{{
-                                    group.GroupName }}</option>
-                                {% endfor %}
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="CrateSelectEdit">Crate</label>
+                                    <select class="form-select" id="CrateSelectEdit" disabled>
+                                        {% if currentCrates is none %}
+                                        <option value="">Create a new Crate First!</option>
+                                        {% else %}
+                                        {% for id, details in currentCrates.items() %}
+                                        {% if item.CrateID==id|string %}
+                                        <option value="{{ id }}">{{ details["CrateName"] }}</option>
+                                        {% endif %}
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select name='ConnectedItemsSecondary' class="form-select" id="GroupSelectEdit">
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
+                                {% if current_user.has_permission("edit_item_submerged_attribute") %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" name='Submerged' id="SubmergedGroup"
+                                        placeholder="Submerged Mining Speed Attribute"
+                                        value="{{item.SubmergedMiningSpeedAttribute}}">
+                                    <label for="SubmergedGroup">Submerged Mining Speed Attribute</label>
+                                </div>
                                 {% else %}
-                                {% for group in currentMiscGroups %}
-                                <option value="{{ group.id }}" {% if item.ConnectedItemsSecondary==group.id|string %}
-                                    selected{%endif%}>{{
-                                    group.GroupName }}</option>
-                                {% endfor %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="SubmergedGroup"
+                                        placeholder="Submerged Mining Speed Attribute"
+                                        value="{{item.SubmergedMiningSpeedAttribute}}" disabled>
+                                    <label for="SubmergedGroup">Submerged Mining Speed Attribute</label>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select name='ConnectedItemsTertiary' class="form-select" id="GroupSelectEdit">
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
+                            </div>
+                            <div class="col-md-6">
+                                {% if current_user.has_permission("edit_item_grouped_items") %}
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select name='ConnectedItems' class="form-select" id="GroupSelectEdit">
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        <option value="{{ group.id }}" {% if item.ConnectedItems==group.id|string %}
+                                            selected{%endif%}>{{
+                                            group.GroupName }}</option>
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select name='ConnectedItemsSecondary' class="form-select" id="GroupSelectEdit">
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        <option value="{{ group.id }}" {% if
+                                            item.ConnectedItemsSecondary==group.id|string %} selected{%endif%}>{{
+                                            group.GroupName }}</option>
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select name='ConnectedItemsTertiary' class="form-select" id="GroupSelectEdit">
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        <option value="{{ group.id }}" {% if
+                                            item.ConnectedItemsTertiary==group.id|string %} selected{%endif%}>{{
+                                            group.GroupName }}</option>
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select name='ConnectedItemsQuaternary' class="form-select" id="GroupSelectEdit">
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        <option value="{{ group.id }}" {% if
+                                            item.ConnectedItemsQuaternary==group.id|string %} selected{%endif%}>{{
+                                            group.GroupName }}</option>
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
                                 {% else %}
-                                {% for group in currentMiscGroups %}
-                                <option value="{{ group.id }}" {% if item.ConnectedItemsTertiary==group.id|string %}
-                                    selected{%endif%}>{{
-                                    group.GroupName }}</option>
-                                {% endfor %}
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select class="form-select" id="GroupSelectEdit" disabled>
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        {% if item.ConnectedItems==group.id|string %}
+                                        <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
+                                        {%endif%}
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select class="form-select" id="GroupSelectEdit" disabled>
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        {% if item.ConnectedItemsSecondary==group.id|string %}
+                                        <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
+                                        {%endif%}
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select class="form-select" id="GroupSelectEdit" disabled>
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        {% if item.ConnectedItemsTertiary==group.id|string %}
+                                        <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
+                                        {%endif%}
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                <div class="input-group mb-3">
+                                    <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                                    <select class="form-select" id="GroupSelectEdit" disabled>
+                                        <option value="">None</option>
+                                        {% if currentMiscGroups is none %}
+                                        <option value="">Create a new Group First!</option>
+                                        {% else %}
+                                        {% for group in currentMiscGroups %}
+                                        {% if item.ConnectedItemsQuaternary==group.id|string %}
+                                        <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
+                                        {%endif%}
+                                        {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select name='ConnectedItemsQuaternary' class="form-select" id="GroupSelectEdit">
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
+                                {% if current_user.has_permission("edit_item_item_name") %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" name='ItemName' id="ItemNameGroup"
+                                        placeholder="Item Name" value="{{item.ItemName}}">
+                                    <label for="ItemNameGroup">Item Name</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" name='ItemNameHTML' id="ItemNameHTMLGroup"
+                                        placeholder="Item Name HTML" value="{{item.ItemNameHTML}}">
+                                    <label for="ItemNameHTMLGroup">Item Name HTML</label>
+                                </div>
                                 {% else %}
-                                {% for group in currentMiscGroups %}
-                                <option value="{{ group.id }}" {% if item.ConnectedItemsQuaternary==group.id|string %}
-                                    selected{%endif%}>{{
-                                    group.GroupName }}</option>
-                                {% endfor %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="ItemNameGroup" placeholder="Item Name"
+                                        value="{{item.ItemName}}" disabled>
+                                    <label for="ItemNameGroup">Item Name</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="ItemNameHTMLGroup"
+                                        placeholder="Item Name HTML" value="{{item.ItemNameHTML}}" disabled>
+                                    <label for="ItemNameHTMLGroup">Item Name HTML</label>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        {% else %}
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select class="form-select" id="GroupSelectEdit" disabled>
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
+                                {% if current_user.has_permission("edit_item_rarity") %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" name='Rarity' id="RarityGroup"
+                                        placeholder="Rarity" value="{{item.RarityHuman}}">
+                                    <label for="RarityGroup">Rarity</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" name='RarityHTML' id="RarityHTMLGroup"
+                                        placeholder="Rarity HTML" value="{{item.RarityHTML}}">
+                                    <label for="RarityHTMLGroup">Rarity HTML</label>
+                                </div>
                                 {% else %}
-                                {% for group in currentMiscGroups %}
-                                {% if item.ConnectedItems==group.id|string %}
-                                <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
-                                {%endif%}
-                                {% endfor %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="RarityGroup" placeholder="Rarity"
+                                        value="{{item.RarityHuman}}" disabled>
+                                    <label for="RarityGroup">Rarity</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="RarityHTMLGroup"
+                                        placeholder="Rarity HTML" value="{{item.RarityHTML}}" disabled>
+                                    <label for="RarityHTMLGroup">Rarity HTML</label>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select class="form-select" id="GroupSelectEdit" disabled>
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
+                                {% if current_user.has_permission("edit_item_win_percentage") %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" name='WinPercentage' id="WinPercentageGroup"
+                                        placeholder="Win Percentage" value="{{item.WinPercentage}}">
+                                    <label for="WinPercentageGroup">Win Percentage</label>
+                                </div>
                                 {% else %}
-                                {% for group in currentMiscGroups %}
-                                {% if item.ConnectedItemsSecondary==group.id|string %}
-                                <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
-                                {%endif%}
-                                {% endfor %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="WinPercentageGroup"
+                                        placeholder="Win Percentage" value="{{item.WinPercentage}}" disabled>
+                                    <label for="WinPercentageGroup">Win Percentage</label>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select class="form-select" id="GroupSelectEdit" disabled>
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
+                                {% if current_user.has_permission("edit_item_efficiency") %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" name='Efficiency' id="EfficiencyGroup"
+                                        placeholder="Efficiency" value="{{item.EfficiencyLevel}}">
+                                    <label for="EfficiencyGroup">Efficiency</label>
+                                </div>
                                 {% else %}
-                                {% for group in currentMiscGroups %}
-                                {% if item.ConnectedItemsTertiary==group.id|string %}
-                                <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
-                                {%endif%}
-                                {% endfor %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="EfficiencyGroup"
+                                        placeholder="Efficiency" value="{{item.EfficiencyLevel}}" disabled>
+                                    <label for="EfficiencyGroup">Efficiency</label>
+                                </div>
                                 {% endif %}
-                            </select>
-                        </div>
-                        <div class="input-group mb-3">
-                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
-                            <select class="form-select" id="GroupSelectEdit" disabled>
-                                <option value="">None</option>
-                                {% if currentMiscGroups is none %}
-                                <option value="">Create a new Group First!</option>
-                                {% else %}
-                                {% for group in currentMiscGroups %}
-                                {% if item.ConnectedItemsQuaternary==group.id|string %}
-                                <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
-                                {%endif%}
-                                {% endfor %}
+                                {% if current_user.has_permission("edit_item_raw") %}
+                                <input type='text' name="RawData" id="RawData" hidden>
+                                <input type='text' name="HumanData" id="HumanData" hidden>
+                                <input type='text' name="HTMLData" id="HTMLData" hidden>
                                 {% endif %}
-                            </select>
+                            </div>
                         </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_item_name") %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name='ItemName' id="ItemNameGroup"
-                                placeholder="Item Name" value="{{item.ItemName}}">
-                            <label for="ItemNameGroup">Item Name</label>
-                        </div>
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name='ItemNameHTML' id="ItemNameHTMLGroup"
-                                placeholder="Item Name HTML" value="{{item.ItemNameHTML}}">
-                            <label for="ItemNameHTMLGroup">Item Name HTML</label>
-                        </div>
-                        {% else %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="ItemNameGroup" placeholder="Item Name"
-                                value="{{item.ItemName}}" disabled>
-                            <label for="ItemNameGroup">Item Name</label>
-                        </div>
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="ItemNameHTMLGroup" placeholder="Item Name HTML"
-                                value="{{item.ItemNameHTML}}" disabled>
-                            <label for="ItemNameHTMLGroup">Item Name HTML</label>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_rarity") %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name='Rarity' id="RarityGroup" placeholder="Rarity"
-                                value="{{item.RarityHuman}}">
-                            <label for="RarityGroup">Rarity</label>
-                        </div>
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name='RarityHTML' id="RarityHTMLGroup"
-                                placeholder="Rarity HTML" value="{{item.RarityHTML}}">
-                            <label for="RarityHTMLGroup">Rarity HTML</label>
-                        </div>
-                        {% else %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="RarityGroup" placeholder="Rarity"
-                                value="{{item.RarityHuman}}" disabled>
-                            <label for="RarityGroup">Rarity</label>
-                        </div>
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="RarityHTMLGroup" placeholder="Rarity HTML"
-                                value="{{item.RarityHTML}}" disabled>
-                            <label for="RarityHTMLGroup">Rarity HTML</label>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_win_percentage") %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name='WinPercentage' id="WinPercentageGroup"
-                                placeholder="Win Percentage" value="{{item.WinPercentage}}">
-                            <label for="WinPercentageGroup">Win Percentage</label>
-                        </div>
-                        {% else %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="WinPercentageGroup" placeholder="Win Percentage"
-                                value="{{item.WinPercentage}}" disabled>
-                            <label for="WinPercentageGroup">Win Percentage</label>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_efficiency") %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name='Efficiency' id="EfficiencyGroup"
-                                placeholder="Efficiency" value="{{item.EfficiencyLevel}}">
-                            <label for="EfficiencyGroup">Efficiency</label>
-                        </div>
-                        {% else %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="EfficiencyGroup" placeholder="Efficiency"
-                                value="{{item.EfficiencyLevel}}" disabled>
-                            <label for="EfficiencyGroup">Efficiency</label>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_submerged_attribute") %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name='Submerged' id="SubmergedGroup"
-                                placeholder="Submerged Mining Speed Attribute"
-                                value="{{item.SubmergedMiningSpeedAttribute}}">
-                            <label for="SubmergedGroup">Submerged Mining Speed Attribute</label>
-                        </div>
-                        {% else %}
-                        <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="SubmergedGroup"
-                                placeholder="Submerged Mining Speed Attribute"
-                                value="{{item.SubmergedMiningSpeedAttribute}}" disabled>
-                            <label for="SubmergedGroup">Submerged Mining Speed Attribute</label>
-                        </div>
-                        {% endif %}
-                        {% if current_user.has_permission("edit_item_raw") %}
-                        <input type='text' name="RawData" id="RawData" hidden>
-                        <input type='text' name="HumanData" id="HumanData" hidden>
-                        <input type='text' name="HTMLData" id="HTMLData" hidden>
-                        {% endif %}
                         <button class="btn btn-primary mb-1" type="submit">Submit Changes</button>
                     </form>
                 </div>
