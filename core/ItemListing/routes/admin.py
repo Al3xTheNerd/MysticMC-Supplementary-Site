@@ -234,6 +234,9 @@ def ManageItem(itemID):
                         flash("Deleted Lore image to be regenerated. It will be regenerated within the next hour for the bot.")
                     
                     item.ConnectedItems = request.form.get("ConnectedItems", item.ConnectedItems)
+                    item.ConnectedItemsSecondary = request.form.get("ConnectedItemsSecondary", item.ConnectedItemsSecondary)
+                    item.ConnectedItemsTertiary = request.form.get("ConnectedItemsTertiary", item.ConnectedItemsTertiary)
+                    item.ConnectedItemsQuaternary = request.form.get("ConnectedItemsQuaternary", item.ConnectedItemsQuaternary)
                     new = item.to_dict("*")
                     db.session.commit()
                     for key in old.keys():

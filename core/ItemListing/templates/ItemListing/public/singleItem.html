@@ -45,11 +45,11 @@
                             <label for="NotesGroup">Notes</label>
                         </div>
                         {% endif %}
-                        {% if PrimaryItem.ConnectedItems %}
+                        {% for ConnectedGroup in ConnectedGroups %}
                         <div class="form-floating mt-3">
-                            <span class="input-group-text">Connected Items:&nbsp;<a href="{{ url_for('MiscellaneousItemList.SingleGroup', groupTag=PrimaryGroup.URLTag) }}">{{PrimaryGroup.GroupName}}</a></span>
+                            <span class="input-group-text">Connected Items:&nbsp;<a href="{{ url_for('MiscellaneousItemList.SingleGroup', groupTag=ConnectedGroup.URLTag) }}">{{ConnectedGroup.GroupName}}</a></span>
                         </div>
-                        {% endif %}
+                        {% endfor %}
                     </form>
                 </div>
             </div>

@@ -49,7 +49,13 @@ def SingleItem(itemID):
     item: Item | None = Item.query.filter_by(id = itemID).one_or_none()
     if item:
         PrimaryCrate: Crate | None = Crate.query.filter_by(id = item.CrateID).first()
-        PrimaryConnectedGroup = MiscellaneousGroup.query.filter_by(id = item.ConnectedItems).one_or_none()
+        
+        ConnectedGroups: List[MiscellaneousGroup] | None = MiscellaneousGroup.query.filter(or_(
+            MiscellaneousGroup.id == item.ConnectedItems,
+            MiscellaneousGroup.id == item.ConnectedItemsSecondary,
+            MiscellaneousGroup.id == item.ConnectedItemsTertiary,
+            MiscellaneousGroup.id == item.ConnectedItemsQuaternary
+        )).all()
         if PrimaryCrate:
             item.CrateName = PrimaryCrate.CrateName
     else:
@@ -57,8 +63,8 @@ def SingleItem(itemID):
         item.ItemHTML = "<div class='mc-gold'>This is not a valid item id. Try again, or don't, it's not actually my problem.</div>"
         item.id = 0
         PrimaryCrate = None
-        PrimaryConnectedGroup = None
-    return render_template("ItemListing/public/singleItem.html", PrimaryItem = item, PrimaryGroup = PrimaryConnectedGroup)
+        ConnectedGroups = None
+    return render_template("ItemListing/public/singleItem.html", PrimaryItem = item, ConnectedGroups = ConnectedGroups)
 
 @bp.route('/rawitem/<itemID>')
 def SingleItemRaw(itemID):

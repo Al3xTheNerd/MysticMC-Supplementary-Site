@@ -23,8 +23,11 @@ class Item(db.Model):
     ItemHTML = db.Column(db.String())
     
     ItemOrder = db.Column(db.Integer())
-    # This will be a jsonified list of db.Item.id's
+    
     ConnectedItems = db.Column(db.String()) 
+    ConnectedItemsSecondary = db.Column(db.String())
+    ConnectedItemsTertiary = db.Column(db.String())
+    ConnectedItemsQuaternary = db.Column(db.String())
     
     EfficiencyLevel = db.Column(db.Integer())
     

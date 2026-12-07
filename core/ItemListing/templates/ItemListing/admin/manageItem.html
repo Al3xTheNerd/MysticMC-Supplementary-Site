@@ -271,6 +271,51 @@
                                 {% endif %}
                             </select>
                         </div>
+                        <div class="input-group mb-3">
+                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                            <select name='ConnectedItemsSecondary' class="form-select" id="GroupSelectEdit">
+                                <option value="">None</option>
+                                {% if currentMiscGroups is none %}
+                                <option value="">Create a new Group First!</option>
+                                {% else %}
+                                {% for group in currentMiscGroups %}
+                                <option value="{{ group.id }}" {% if item.ConnectedItemsSecondary==group.id|string %}
+                                    selected{%endif%}>{{
+                                    group.GroupName }}</option>
+                                {% endfor %}
+                                {% endif %}
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                            <select name='ConnectedItemsTertiary' class="form-select" id="GroupSelectEdit">
+                                <option value="">None</option>
+                                {% if currentMiscGroups is none %}
+                                <option value="">Create a new Group First!</option>
+                                {% else %}
+                                {% for group in currentMiscGroups %}
+                                <option value="{{ group.id }}" {% if item.ConnectedItemsTertiary==group.id|string %}
+                                    selected{%endif%}>{{
+                                    group.GroupName }}</option>
+                                {% endfor %}
+                                {% endif %}
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                            <select name='ConnectedItemsQuaternary' class="form-select" id="GroupSelectEdit">
+                                <option value="">None</option>
+                                {% if currentMiscGroups is none %}
+                                <option value="">Create a new Group First!</option>
+                                {% else %}
+                                {% for group in currentMiscGroups %}
+                                <option value="{{ group.id }}" {% if item.ConnectedItemsQuaternary==group.id|string %}
+                                    selected{%endif%}>{{
+                                    group.GroupName }}</option>
+                                {% endfor %}
+                                {% endif %}
+                            </select>
+                        </div>
                         {% else %}
                         <div class="input-group mb-3">
                             <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
@@ -281,6 +326,51 @@
                                 {% else %}
                                 {% for group in currentMiscGroups %}
                                 {% if item.ConnectedItems==group.id|string %}
+                                <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
+                                {%endif%}
+                                {% endfor %}
+                                {% endif %}
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                            <select class="form-select" id="GroupSelectEdit" disabled>
+                                <option value="">None</option>
+                                {% if currentMiscGroups is none %}
+                                <option value="">Create a new Group First!</option>
+                                {% else %}
+                                {% for group in currentMiscGroups %}
+                                {% if item.ConnectedItemsSecondary==group.id|string %}
+                                <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
+                                {%endif%}
+                                {% endfor %}
+                                {% endif %}
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                            <select class="form-select" id="GroupSelectEdit" disabled>
+                                <option value="">None</option>
+                                {% if currentMiscGroups is none %}
+                                <option value="">Create a new Group First!</option>
+                                {% else %}
+                                {% for group in currentMiscGroups %}
+                                {% if item.ConnectedItemsTertiary==group.id|string %}
+                                <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
+                                {%endif%}
+                                {% endfor %}
+                                {% endif %}
+                            </select>
+                        </div>
+                        <div class="input-group mb-3">
+                            <label class="input-group-text" for="GroupSelectEdit">Grouped Items</label>
+                            <select class="form-select" id="GroupSelectEdit" disabled>
+                                <option value="">None</option>
+                                {% if currentMiscGroups is none %}
+                                <option value="">Create a new Group First!</option>
+                                {% else %}
+                                {% for group in currentMiscGroups %}
+                                {% if item.ConnectedItemsQuaternary==group.id|string %}
                                 <option value="{{ group.id }}" }>{{ group.GroupName }}</option>
                                 {%endif%}
                                 {% endfor %}

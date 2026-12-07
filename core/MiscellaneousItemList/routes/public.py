@@ -1,6 +1,6 @@
 from flask import render_template, flash, url_for, redirect, request
 from typing import List
-
+from sqlalchemy import or_
 from core.MiscellaneousItemList import bp
 from core.MiscellaneousItemList.models import MiscellaneousGroup, MiscellaneousItem
 from core.ItemListing.models import Item
@@ -41,7 +41,12 @@ def SingleGroup(groupTag):
         if not group:
             flash("Group not found.")
             return redirect('/groups')
-        parentItems = Item.query.filter_by(ConnectedItems = group.id).all()
+        parentItems = Item.query.filter(or_(
+            Item.ConnectedItems == group.id,
+            Item.ConnectedItemsSecondary == group.id,
+            Item.ConnectedItemsTertiary == group.id,
+            Item.ConnectedItemsQuaternary == group.id,
+        )).all()
         items = MiscellaneousItem.query.filter_by(GroupID = group.id).order_by(MiscellaneousItem.ItemOrder)
         if not items:
             flash("No items found in group.")
