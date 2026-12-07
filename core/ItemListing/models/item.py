@@ -34,6 +34,9 @@ class Item(db.Model):
     SubmergedMiningSpeedAttribute = db.Column(db.Float())
     ImageType = db.Column(db.String())
     
+    LastUpdatedUsername = db.Column(db.String())
+    LastUpdatedTimestamp = db.Column(db.Integer())
+    
     
     def to_dict(self, includes: List[str] | str) -> Dict[str, str]:
         retItem = {}
