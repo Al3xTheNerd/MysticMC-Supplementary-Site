@@ -21,6 +21,13 @@
                 {% endif %}
                 {% endfor %}
             </ul>
+            <div class="right-side d-flex justify-content-end">
+                <form class="d-flex" method="post" action="{{ url_for('MiscellaneousItemList.Index')}}">
+                    <input class="form-control me-2" name="search" type="search" placeholder="Search"
+                        aria-label="Search">
+                    <button class="btn btn-outline-success" type="submit">Search</button>
+                </form>
+            </div>
         </div>
     </div>
 </nav>

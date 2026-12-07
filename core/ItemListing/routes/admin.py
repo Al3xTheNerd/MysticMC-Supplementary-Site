@@ -1,7 +1,9 @@
 from flask import render_template, request, flash, redirect, url_for
 from sqlalchemy import not_, or_, func
 from core import config
+from time import time
 import json, os
+
 
 from flask_login import current_user
 from typing import List
@@ -75,6 +77,8 @@ def AddItem(queueID = None):
         newItem.ItemHuman = form["HumanData"]
         newItem.ItemHTML = form["HTMLData"]
         newItem.ImageType = None
+        newItem.LastUpdatedUsername = current_user.username
+        newItem.LastUpdatedTimestamp = int(time())
         itemTags = set([newItem.TagPrimary, newItem.TagSecondary, newItem.TagTertiary, newItem.TagQuaternary, newItem.TagQuinary, newItem.TagSenary, newItem.TagSeptenary])
         if len(itemTags.intersection(set(["Pickaxe", "Axe", "Hoe", "Shovel", "Shears"]))) > 0:
             itemNBT = json.loads(newItem.RawData)
@@ -188,7 +192,8 @@ def ManageItem(itemID):
                             loc = f"core/_Shared/static/images/Icons/"
                         else:
                             loc = f"/home/blossomcraft/MysticMC/core/_Shared/static/images/Icons/"
-                        
+                        item.LastUpdatedUsername = current_user.username
+                        item.LastUpdatedTimestamp = int(time())
                         db.session.commit()
                         file.save(os.path.join(loc, filename))
                     uploadLog(current_user, "Item", "icon image uploaded.", itemID)
@@ -234,6 +239,11 @@ def ManageItem(itemID):
                         flash("Deleted Lore image to be regenerated. It will be regenerated within the next hour for the bot.")
                     
                     item.ConnectedItems = request.form.get("ConnectedItems", item.ConnectedItems)
+                    item.ConnectedItemsSecondary = request.form.get("ConnectedItemsSecondary", item.ConnectedItemsSecondary)
+                    item.ConnectedItemsTertiary = request.form.get("ConnectedItemsTertiary", item.ConnectedItemsTertiary)
+                    item.ConnectedItemsQuaternary = request.form.get("ConnectedItemsQuaternary", item.ConnectedItemsQuaternary)
+                    item.LastUpdatedUsername = current_user.username
+                    item.LastUpdatedTimestamp = int(time())
                     new = item.to_dict("*")
                     db.session.commit()
                     for key in old.keys():

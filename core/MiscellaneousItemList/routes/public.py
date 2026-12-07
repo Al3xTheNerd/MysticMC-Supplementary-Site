@@ -1,14 +1,28 @@
-from flask import render_template, flash, url_for, redirect
+from flask import render_template, flash, url_for, redirect, request
 from typing import List
-
+from sqlalchemy import or_
 from core.MiscellaneousItemList import bp
 from core.MiscellaneousItemList.models import MiscellaneousGroup, MiscellaneousItem
 from core.ItemListing.models import Item
 from core.config import validMiscGroupTypes
+from core.utils import getTermFilters
 
-@bp.route("/")
+@bp.route("/", methods=["GET", "POST"])
 def Index():
-    return render_template("MiscellaneousItemList/public/index.html")
+    items = None
+    if request.method == 'POST':
+        search = request.form['search']
+        if not search: 
+            flash("Try entering a query!")
+        conditions = []
+        
+        conditions += getTermFilters(search, MiscellaneousItem) # type: ignore
+            
+        items = MiscellaneousItem.query.where(*conditions).order_by(MiscellaneousItem.ItemOrder).all()
+        if not items:
+            items = None
+            flash("No results found!")
+    return render_template("MiscellaneousItemList/public/index.html", Items = items)
 
 @bp.route('/rawmiscitem/<itemID>')
 def rawMiscitem(itemID):
@@ -27,7 +41,12 @@ def SingleGroup(groupTag):
         if not group:
             flash("Group not found.")
             return redirect('/groups')
-        parentItems = Item.query.filter_by(ConnectedItems = group.id).all()
+        parentItems = Item.query.filter(or_(
+            Item.ConnectedItems == group.id,
+            Item.ConnectedItemsSecondary == group.id,
+            Item.ConnectedItemsTertiary == group.id,
+            Item.ConnectedItemsQuaternary == group.id,
+        )).all()
         items = MiscellaneousItem.query.filter_by(GroupID = group.id).order_by(MiscellaneousItem.ItemOrder)
         if not items:
             flash("No items found in group.")

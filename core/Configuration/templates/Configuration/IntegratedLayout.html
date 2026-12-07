@@ -39,6 +39,7 @@
                 <li class="nav-item"><a
                         class="nav-link{% if request.path == url_for('Configuration.ManageUsers') %} active{%endif%}"
                         aria-current="page" href="{{ url_for('Configuration.ManageUsers') }}">Manage Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('Configuration.DownloadBackup') }}">Download Backup</a></li>
                 {% endif %}
                 {% for loc, name, permission in [
                 ('Configuration.ViewQueue', "View Queue", "view_queue")

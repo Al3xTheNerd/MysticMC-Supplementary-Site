@@ -2,7 +2,7 @@ from flask import render_template, request, flash, redirect, url_for
 from sqlalchemy import func
 from typing import List
 from sys import platform
-
+from time import time
 import json, os
 from flask_login import current_user
 from pathlib import Path
@@ -36,6 +36,8 @@ def AddMiscItem(queueID = None):
         newItem.ItemHuman = form["HumanData"]
         newItem.ItemHTML = form["HTMLData"]
         newItem.ImageType = None
+        newItem.LastUpdatedUsername = current_user.username
+        newItem.LastUpdatedTimestamp = int(time())
         try:
             newItem.ItemOrder = (db.session.query(func.max(MiscellaneousItem.ItemOrder)).scalar() + 1)
         except:
@@ -162,7 +164,8 @@ def ManageMiscItem(itemID):
                             loc = f"core/_Shared/static/images/Misc_Icons/"
                         else:
                             loc = f"/home/blossomcraft/MysticMC/core/_Shared/static/images/Misc_Icons/"
-                        
+                        item.LastUpdatedUsername = current_user.username
+                        item.LastUpdatedTimestamp = int(time())
                         db.session.commit()
                         file.save(os.path.join(loc, filename))
                         uploadLog(current_user, "Misc Item", "icon image uploaded.", itemID)
@@ -172,6 +175,8 @@ def ManageMiscItem(itemID):
                 item.GroupID = request.form.get("Group", item.GroupID)
                 item.Notes = request.form.get("Notes", item.Notes)
                 item.ItemName = request.form.get("ItemName", item.ItemName)
+                item.LastUpdatedUsername = current_user.username
+                item.LastUpdatedTimestamp = int(time())
                 new = item.to_dict("*")
                 db.session.commit()
                 for key in old.keys():

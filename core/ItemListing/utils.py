@@ -1,11 +1,8 @@
 from sqlalchemy import or_
 from re import sub
-from typing import List
 from collections import defaultdict
 from sqlalchemy import desc
 from core.ItemListing.models import Item, Crate
-
-from core.MiscellaneousItemList.models import MiscellaneousItem
 
 def roman_to_int(numeral: str):
     roman_map = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
@@ -54,19 +51,7 @@ def noDupes(items: list[Item]) -> list[Item]:
 def SingleTagQuery(tag: str) -> list[Item]:
     return Item.query.filter(or_(col.is_(tag) for col in TagCols)).order_by(Item.ItemOrder).all() # type: ignore
 
-def getAlternateNumbers(input: str) -> List[str]:
-    return [input, convert_int_to_roman(input), convert_roman_in_string(input)]
 
-def getTermFilters(term: str, itemType: type[Item] | type[MiscellaneousItem]):
-    terms = term.split("&")
-    conditions = []
-    for user_term in terms:
-        user_term = user_term.strip()
-    
-        filters = or_(*[itemType.ItemHuman.contains(term) for term in getAlternateNumbers(user_term)])
-        filters += or_(*[itemType.Notes.contains(term) for term in getAlternateNumbers(user_term)])
-        conditions.append(filters)
-    return conditions
 
 def verifyCrate(form):
     if form["CrateName"] == "":

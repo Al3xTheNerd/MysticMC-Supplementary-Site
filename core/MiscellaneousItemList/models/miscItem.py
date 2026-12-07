@@ -17,6 +17,8 @@ class MiscellaneousItem(db.Model):
     ItemOrder = db.Column(db.Integer())
     ImageType = db.Column(db.String())
     
+    LastUpdatedUsername = db.Column(db.String())
+    LastUpdatedTimestamp = db.Column(db.Integer())
     
     def to_dict(self, includes: List[str] | str) -> Dict[str, str]:
         retItem = {}
