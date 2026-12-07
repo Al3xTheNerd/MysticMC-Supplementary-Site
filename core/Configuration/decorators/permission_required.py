@@ -9,7 +9,7 @@ def permission_level_required(level: int):
         def decorated_function(*args, **kwargs):
             if current_user.permissions < level:
                 flash(f"You need <code>Level: {level}</code> permission to view that page. Current: <code>Level: {current_user.permissions}</code>.")
-                return redirect(url_for('index'))
+                return redirect(url_for('Configuration.Index'))
             return f(*args, **kwargs)
         return decorated_function
     return decorator

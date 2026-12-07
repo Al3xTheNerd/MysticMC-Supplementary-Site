@@ -1,11 +1,15 @@
-from flask import render_template, redirect, url_for, request, flash
+from flask import render_template, redirect, url_for, request, flash, current_app, send_file
 from werkzeug.security import generate_password_hash
 from flask_login import current_user
 from json import loads, dumps
 from typing import Dict
 from sys import platform
 from pathlib import Path
+from contextlib import closing
+from tempfile import TemporaryDirectory, TemporaryFile
+from zipfile import ZipFile, ZIP_DEFLATED
 import os
+import sqlite3
 
 from core.Configuration.models import User, Logs, Queue
 from core.extensions import db
@@ -15,6 +19,40 @@ from core.utils import randomCode
 from core.permissions import RegisteredPermissions
 from core.Configuration import bp
 from atn import apiKey
+
+@bp.route('/admin/download-backup')
+@permission_level_required(90)
+def DownloadBackup():
+    static_folder = Path(current_app.static_folder)
+    database_path = Path(db.engine.url.database)
+    archive = TemporaryFile()
+
+    try:
+        with TemporaryDirectory() as temporary_directory:
+            database_backup = Path(temporary_directory) / 'database.db'
+            with closing(sqlite3.connect(database_path)) as source, closing(sqlite3.connect(database_backup)) as destination:
+                source.backup(destination)
+
+            with ZipFile(archive, 'w', ZIP_DEFLATED) as backup_zip:
+                backup_zip.write(static_folder, 'static/')
+                for root, directories, files in os.walk(static_folder):
+                    root_path = Path(root)
+                    for directory in directories:
+                        directory_path = root_path / directory
+                        backup_zip.write(directory_path, Path('static') / directory_path.relative_to(static_folder))
+                    for filename in files:
+                        file_path = root_path / filename
+                        backup_zip.write(file_path, Path('static') / file_path.relative_to(static_folder))
+                backup_zip.write(database_backup, 'database.db')
+
+        archive.seek(0)
+        response = send_file(archive, mimetype='application/zip', as_attachment=True, download_name='site-backup.zip')
+        response.headers['Cache-Control'] = 'no-store'
+        return response
+    except Exception:
+        archive.close()
+        raise
+
 @bp.route('/admin/resetpass/<userID>', methods=["GET"])
 @permission_level_required(90)
 def ForceResetPass(userID):
