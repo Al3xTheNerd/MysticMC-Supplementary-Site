@@ -22,20 +22,18 @@
             </ul>
         </div>
     </div>
-    {% for server in voteData %}
     <div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 col-xxl-3">
         <div class="card text-white bg-dark">
             <div class="card-body">
-                <h4 class="card-title">{{ server.ServerName }}</h4>
+                <h4 class="card-title">Current Counts</h4>
             </div>
             <ul class="list-group list-group-flush">
-                <li class="list-group-item mc-gold bg-dark">Count: {{ server.Amount }}/100</li>
-                <li class="list-group-item mc-gold bg-dark">Last Updated: <span id="{{server.ServerName}}-timer"></span>
+                <li class="list-group-item mc-gold bg-dark">Count: {{ voteData.Amount }}/175</li>
+                <li class="list-group-item mc-gold bg-dark">Last Updated: <span id="{{voteData.ServerName}}-timer"></span>
                 </li>
             </ul>
         </div>
     </div>
-    {% endfor %}
 
 </div>
 {% endblock %}
@@ -82,8 +80,6 @@
 
     // Example usage:
     // <span id="post-time"></span>
-    {% for server in voteData %}
-    const {{ server.ServerName }}ID = liveUpdateRelativeTime('{{server.ServerName}}-timer', {{ server.LastUpdated }});
-    {% endfor %}
+    const {{ voteData.ServerName }}ID = liveUpdateRelativeTime('{{voteData.ServerName}}-timer', {{ voteData.LastUpdated }});
 </script>
 {% endblock %}
